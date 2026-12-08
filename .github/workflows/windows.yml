@@ -1,0 +1,22 @@
+name: Build and verify Windows package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the x64 plugin
+        shell: pwsh
+        run: ./Build-Windows.ps1
+      - name: Verify installer build
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./packaging/Build-WindowsInstaller.ps1 -PluginDll ./dist/concertami-stream/concertami-stream.dll -Output ./dist/ConcertAmi-Stream-Windows-x64-UNSIGNED.msi -TestUnsigned

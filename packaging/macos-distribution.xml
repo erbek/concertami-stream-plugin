@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>ConcertAmi Stream</title>
+  <options customize="never" hostArchitectures="arm64"/>
+  <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+  <choices-outline><line choice="plugin"/></choices-outline>
+  <choice id="plugin" title="ConcertAmi Stream">
+    <pkg-ref id="com.concertami.obs-stream"/>
+  </choice>
+  <pkg-ref id="com.concertami.obs-stream">concertami-stream-component.pkg</pkg-ref>
+</installer-gui-script>

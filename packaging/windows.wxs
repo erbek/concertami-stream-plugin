@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="ConcertAmi Stream" Manufacturer="ConcertAmi" Version="$(var.Version)"
+           Scope="perMachine" UpgradeCode="8DBD6683-6029-48BA-9409-DA22C056F64B">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ConcertAmi Stream is already installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="ObsConfig" Name="obs-studio">
+        <Directory Id="ObsPlugins" Name="plugins">
+          <Directory Id="ConcertAmiPlugin" Name="concertami-stream">
+            <Component Id="Plugin" Guid="9D650D9B-9B9B-4207-89DB-E5C69DF05BF3">
+              <File Id="PluginDll" Source="$(var.PluginDll)" KeyPath="yes"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="ConcertAmi" Title="ConcertAmi Stream">
+      <ComponentRef Id="Plugin"/>
+    </Feature>
+  </Package>
+</Wix>
